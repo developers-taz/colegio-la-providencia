@@ -77,4 +77,42 @@ El técnico forestal formado en La Providencia está preparado para supervisar c
       { nombre: 'Formación Práctica en Empresa', horas: 360 },
     ],
   },
+  {
+    id: 3,
+    slug: 'tecnico-enfermeria',
+    nombre: 'Técnico en Enfermería de Nivel Medio',
+    nombreCorto: 'Técnico en Enfermería',
+    descripcion: 'Forma técnicos capaces de brindar atención de enfermería de nivel primario, con enfoque en salud familiar, comunitaria y promoción de estilos de vida saludables en contextos rurales.',
+    descripcionLarga: `La especialidad de Técnico en Enfermería de Nivel Medio responde a la creciente necesidad de personal de salud capacitado en sectores rurales de la región de La Araucanía.
+
+A lo largo de los dos años de especialización (3° y 4° medio), los estudiantes adquieren competencias en anatomía y fisiología, primeros auxilios, atención de enfermería a lo largo del ciclo vital, salud comunitaria, farmacología básica y bioseguridad.
+
+Los alumnos realizan práctica clínica en el CESFAM de Traiguén, postas rurales y establecimientos de salud convenidos, complementando la formación teórica con experiencia real en atención de pacientes.
+
+El egresado está preparado para desempeñarse en centros de salud familiar, postas rurales, hospitales, clínicas privadas y servicios de salud ocupacional, aportando al bienestar de las comunidades rurales de la zona.`,
+    imagen: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80&fit=crop',
+    imagenHero: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1600&q=80&fit=crop',
+    icono: '⚕️',
+    color: '#8a1a3d',
+    duracion: '2 años (3° y 4° Medio)',
+    titulo: 'Técnico de Nivel Medio en Enfermería',
+    salidas: [
+      'CESFAM y postas rurales',
+      'Hospitales y clínicas privadas',
+      'Servicios de urgencia y atención primaria',
+      'Salud ocupacional en empresas',
+      'Programas de salud comunitaria',
+      'Hogares de adultos mayores',
+      'Continuidad de estudios en enfermería universitaria',
+    ],
+    modulos: [
+      { nombre: 'Anatomía, Fisiología y Bioseguridad', horas: 108 },
+      { nombre: 'Atención de Enfermería al Adulto y Adulto Mayor', horas: 144 },
+      { nombre: 'Atención de Enfermería Materno-Infantil', horas: 108 },
+      { nombre: 'Primeros Auxilios y Urgencias', horas: 72 },
+      { nombre: 'Salud Familiar y Comunitaria', horas: 108 },
+      { nombre: 'Farmacología Básica', horas: 72 },
+      { nombre: 'Formación Práctica en Centros de Salud', horas: 360 },
+    ],
+  },
 ];

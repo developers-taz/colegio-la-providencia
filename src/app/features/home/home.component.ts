@@ -16,7 +16,7 @@ export class HomeComponent {
   stats = [
     { valor: '1958', etiqueta: 'Fundación' },
     { valor: '+400', etiqueta: 'Estudiantes' },
-    { valor: '2', etiqueta: 'Especialidades Técnicas' },
+    { valor: '3', etiqueta: 'Especialidades Técnicas' },
     { valor: '40 há', etiqueta: 'Predio Escolar' },
   ];
 

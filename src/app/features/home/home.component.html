@@ -118,15 +118,15 @@
       <p class="eyebrow mb-3">Formación Técnica</p>
       <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
       <h2 class="heading-section" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">
-        Dos especialidades,<br>una vocación
+        Tres especialidades,<br>una vocación
       </h2>
       <p class="mx-auto mt-4" style="max-width:560px; font-size:1rem; color:var(--clr-stone-600); line-height:1.75;">
-        Ofrecemos titulación técnica de nivel medio en dos especialidades con alta demanda
+        Ofrecemos titulación técnica de nivel medio en tres especialidades con alta demanda
         laboral en la región de La Araucanía y en todo el sur de Chile.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       @for (esp of especialidades; track esp.id) {
         <div class="relative overflow-hidden card-lift group" style="height: 480px;">
           <img [src]="esp.imagen"
