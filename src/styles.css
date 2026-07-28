@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design System Tokens ─────────────────────────── */
+:root {
+  --clr-green-950: #0f2009;
+  --clr-green-900: #1a3309;
+  --clr-green-800: #2d5016;
+  --clr-green-700: #3d6b1e;
+  --clr-green-600: #4a7c2f;
+  --clr-green-500: #5d9640;
+  --clr-green-200: #b8d9a0;
+  --clr-green-100: #dcefd0;
+  --clr-green-50:  #f0f7eb;
+
+  --clr-gold-700: #8a6c1a;
+  --clr-gold-600: #a07d1f;
+  --clr-gold-500: #c9a84c;
+  --clr-gold-400: #d4b86a;
+  --clr-gold-300: #e0cc8e;
+  --clr-gold-100: #f7f0d8;
+
+  --clr-stone-900: #1c1917;
+  --clr-stone-800: #292524;
+  --clr-stone-700: #44403c;
+  --clr-stone-600: #57534e;
+  --clr-stone-400: #a8a29e;
+  --clr-stone-200: #e7e5e4;
+  --clr-stone-100: #f5f5f4;
+  --clr-stone-50:  #fafaf9;
+
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:   'Inter', system-ui, sans-serif;
+
+  --section-py: 5rem;
+}
+
+/* ─── Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--clr-stone-800);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ─── Typography utilities ─────────────────────────── */
+.font-serif  { font-family: var(--font-serif) !important; }
+.font-accent { font-family: var(--font-accent) !important; }
+
+.heading-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clr-gold-600);
+}
+
+.gold-rule {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background: var(--clr-gold-500);
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Buttons ──────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--clr-green-800);
+  color: #fff;
+  border-color: var(--clr-green-800);
+}
+.btn-primary:hover {
+  background: var(--clr-green-700);
+  border-color: var(--clr-green-700);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.7);
+}
+.btn-outline-white:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: #fff;
+}
+
+.btn-gold {
+  background: var(--clr-gold-500);
+  color: var(--clr-stone-900);
+  border-color: var(--clr-gold-500);
+}
+.btn-gold:hover {
+  background: var(--clr-gold-600);
+  border-color: var(--clr-gold-600);
+}
+
+.btn-outline-green {
+  background: transparent;
+  color: var(--clr-green-800);
+  border-color: var(--clr-green-800);
+}
+.btn-outline-green:hover {
+  background: var(--clr-green-800);
+  color: #fff;
+}
+
+/* ─── Cards ────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.13);
+}
+
+/* ─── Overlays ──────────────────────────────────────── */
+.overlay-dark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,22,5,0.4) 0%,
+    rgba(10,22,5,0.7) 55%,
+    rgba(10,22,5,0.88) 100%
+  );
+}
+
+.overlay-side {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10,22,5,0.92) 0%,
+    rgba(10,22,5,0.75) 45%,
+    transparent 75%
+  );
+}
+
+/* ─── Section spacing ──────────────────────────────── */
+.section { padding: var(--section-py) 0; }
+.section-sm { padding: 3rem 0; }
+
+/* ─── Nav ───────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 3px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--clr-gold-500);
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link.active::after { width: 100%; }
+
+/* ─── Image helpers ────────────────────────────────── */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Tag / Badge ───────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--clr-green-50);
+  color: var(--clr-green-800);
+  border: 1px solid var(--clr-green-200);
+}
+
+/* ─── Prose links ───────────────────────────────────── */
+a { color: inherit; }

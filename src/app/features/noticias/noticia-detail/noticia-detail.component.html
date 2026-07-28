@@ -1,0 +1,85 @@
+@if (noticia) {
+  <!-- Hero -->
+  <section class="relative flex items-end" style="height:460px; padding-top:140px;">
+    <img [src]="noticia.imagen" [alt]="noticia.titulo"
+         class="img-cover absolute inset-0" style="object-position:center 40%;">
+    <div class="overlay-dark"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pb-12 w-full">
+      <span class="tag mb-4 inline-block" style="background:rgba(255,255,255,0.15); color:#fff; border-color:rgba(255,255,255,0.3);">
+        {{ categoriaLabel(noticia.categoria) }}
+      </span>
+      <h1 class="heading-display text-white" style="font-size:clamp(1.5rem,3.5vw,2.5rem); max-width:800px;">
+        {{ noticia.titulo }}
+      </h1>
+      <div class="flex items-center gap-4 mt-4" style="color:rgba(255,255,255,0.6); font-size:0.82rem;">
+        <span>{{ formatDate(noticia.fecha) }}</span>
+        @if (noticia.autor) {
+          <span>·</span>
+          <span>{{ noticia.autor }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-breadcrumb [items]="[{label:'Noticias', path:'/noticias'}, {label:noticia.titulo}]" />
+
+  <section class="section">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <!-- Contenido -->
+        <div class="lg:col-span-2">
+          <p class="mb-6" style="font-size:1.05rem; line-height:1.85; color:var(--clr-stone-600); font-style:italic; padding-left:1.5rem; border-left:3px solid var(--clr-gold-500);">
+            {{ noticia.resumen }}
+          </p>
+          @for (parrafo of noticia.contenido.split('\n\n'); track $index) {
+            <p class="mb-5" style="font-size:0.97rem; line-height:1.9; color:var(--clr-stone-700);">{{ parrafo }}</p>
+          }
+
+          <!-- Share -->
+          <div class="flex items-center gap-4 mt-8 pt-8" style="border-top:1px solid var(--clr-stone-200);">
+            <span style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--clr-stone-500);">Compartir</span>
+            <a href="#" class="btn btn-outline-green" style="padding:0.45rem 1rem; font-size:0.7rem;">Facebook</a>
+            <a href="#" class="btn btn-outline-green" style="padding:0.45rem 1rem; font-size:0.7rem;">WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside>
+          <h3 class="font-semibold mb-5" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--clr-stone-400);">
+            También te puede interesar
+          </h3>
+          <div class="space-y-5">
+            @for (n of relacionadas; track n.id) {
+              <a [routerLink]="'/noticias/' + n.slug" class="flex gap-4 no-underline group">
+                <img [src]="n.imagen" [alt]="n.titulo"
+                     class="flex-shrink-0 object-cover" style="width:80px; height:80px;">
+                <div>
+                  <span class="tag mb-1 inline-block" style="font-size:0.6rem;">{{ categoriaLabel(n.categoria) }}</span>
+                  <p class="font-serif font-medium transition-colors"
+                     style="font-size:0.85rem; line-height:1.4; color:var(--clr-stone-800);"
+                     [style.color]="'var(--clr-stone-800)'"
+                     >{{ n.titulo }}</p>
+                  <span style="font-size:0.7rem; color:var(--clr-stone-400);">{{ formatDate(n.fecha) }}</span>
+                </div>
+              </a>
+            }
+          </div>
+
+          <div class="mt-8 pt-6" style="border-top:1px solid var(--clr-stone-200);">
+            <a routerLink="/noticias" class="btn btn-outline-green w-full justify-center">
+              ← Volver a noticias
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="flex items-center justify-center" style="height:60vh;">
+    <div class="text-center">
+      <p style="font-size:3rem;">📰</p>
+      <h2 class="font-serif" style="font-size:1.5rem; margin:1rem 0;">Noticia no encontrada</h2>
+      <a routerLink="/noticias" class="btn btn-primary">Ver todas las noticias</a>
+    </div>
+  </div>
+}

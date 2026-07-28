@@ -1,0 +1,76 @@
+<section class="relative flex items-end" style="height:380px; padding-top:140px;">
+  <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=80&fit=crop"
+       alt="Noticias" class="img-cover absolute inset-0" style="object-position:center 50%;">
+  <div class="overlay-dark"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">Actualidad</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">Noticias</h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Noticias'}]" />
+
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Filtros -->
+    <div class="flex flex-wrap gap-2 mb-10">
+      @for (cat of categorias; track cat.value) {
+        <button
+          (click)="setFiltro(cat.value)"
+          [class]="filtro() === cat.value
+            ? 'btn btn-primary'
+            : 'btn btn-outline-green'"
+          style="padding:0.5rem 1.25rem; font-size:0.72rem;">
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (n of noticiasFiltradas; track n.id) {
+        <article class="group card-lift bg-white shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-hidden relative" style="height:220px;">
+            <img [src]="n.imagen" [alt]="n.titulo"
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            @if (n.destacada) {
+              <span class="absolute top-3 left-3 bg-yellow-400 text-yellow-900 px-2 py-0.5"
+                    style="font-size:0.62rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">
+                Destacada
+              </span>
+            }
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center justify-between mb-3">
+              <span class="tag">{{ categoriaLabel(n.categoria) }}</span>
+              <span style="font-size:0.7rem; color:var(--clr-stone-400);">{{ formatDate(n.fecha) }}</span>
+            </div>
+            <h2 class="font-serif font-semibold mb-3"
+                style="font-size:0.98rem; line-height:1.45; color:var(--clr-stone-900);">
+              {{ n.titulo }}
+            </h2>
+            <p style="font-size:0.84rem; line-height:1.65; color:var(--clr-stone-500); margin-bottom:1.25rem; flex:1;"
+               class="line-clamp-3">
+              {{ n.resumen }}
+            </p>
+            <a [routerLink]="'/noticias/' + n.slug"
+               class="no-underline font-semibold transition-colors"
+               style="font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-green-700);"
+               onmouseenter="this.style.color='var(--clr-gold-600)';"
+               onmouseleave="this.style.color='var(--clr-green-700)';">
+              Leer más →
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (noticiasFiltradas.length === 0) {
+      <div class="text-center py-16">
+        <p style="font-size:2rem; margin-bottom:0.5rem;">📰</p>
+        <p style="color:var(--clr-stone-500);">No hay noticias en esta categoría.</p>
+      </div>
+    }
+  </div>
+</section>

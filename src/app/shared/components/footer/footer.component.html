@@ -1,0 +1,145 @@
+<footer style="background: var(--clr-green-950); color: rgba(255,255,255,0.8);">
+
+  <!-- Main footer -->
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Columna 1: Identidad -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+               style="background: var(--clr-green-800);">
+            <span style="font-size:1.1rem;">🌿</span>
+          </div>
+          <div>
+            <div class="font-serif font-semibold text-white" style="font-size:0.95rem;">La Providencia</div>
+            <div style="font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0.5;">
+              Liceo Agrícola y Forestal Suizo
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.82rem; line-height:1.7; color:rgba(255,255,255,0.55);">
+          Formando técnicos agropecuarios y forestales con excelencia, identidad rural y vocación
+          por el desarrollo sustentable del sur de Chile desde 1958.
+        </p>
+        <div class="flex gap-3 mt-5">
+          <a href="https://facebook.com/LiceoProvidenciaTraiguen" target="_blank"
+             class="w-9 h-9 rounded flex items-center justify-center text-xs font-semibold transition-colors"
+             style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.6);"
+             onmouseenter="this.style.background='#c9a84c'; this.style.color='#1a1a1a';"
+             onmouseleave="this.style.background='rgba(255,255,255,0.08)'; this.style.color='rgba(255,255,255,0.6)';">
+            FB
+          </a>
+          <a href="https://instagram.com/laprovitraiguen" target="_blank"
+             class="w-9 h-9 rounded flex items-center justify-center text-xs font-semibold transition-colors"
+             style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.6);"
+             onmouseenter="this.style.background='#c9a84c'; this.style.color='#1a1a1a';"
+             onmouseleave="this.style.background='rgba(255,255,255,0.08)'; this.style.color='rgba(255,255,255,0.6)';">
+            IG
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Navegación -->
+      <div>
+        <h4 class="text-white font-semibold mb-4" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;">
+          Navegación
+        </h4>
+        <ul class="space-y-2 list-none p-0 m-0">
+          @for (link of links; track link.path) {
+            <li>
+              <a [routerLink]="link.path"
+                 class="no-underline transition-colors"
+                 style="font-size:0.82rem; color:rgba(255,255,255,0.55);"
+                 onmouseenter="this.style.color='#c9a84c';"
+                 onmouseleave="this.style.color='rgba(255,255,255,0.55)';">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Columna 3: Especialidades -->
+      <div>
+        <h4 class="text-white font-semibold mb-4" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;">
+          Especialidades
+        </h4>
+        <ul class="space-y-2 list-none p-0 m-0">
+          <li>
+            <a routerLink="/especialidades/tecnico-agropecuario"
+               class="no-underline transition-colors"
+               style="font-size:0.82rem; color:rgba(255,255,255,0.55);"
+               onmouseenter="this.style.color='#c9a84c';"
+               onmouseleave="this.style.color='rgba(255,255,255,0.55)';">
+              Técnico Agropecuario
+            </a>
+          </li>
+          <li>
+            <a routerLink="/especialidades/tecnico-forestal"
+               class="no-underline transition-colors"
+               style="font-size:0.82rem; color:rgba(255,255,255,0.55);"
+               onmouseenter="this.style.color='#c9a84c';"
+               onmouseleave="this.style.color='rgba(255,255,255,0.55)';">
+              Técnico Forestal
+            </a>
+          </li>
+        </ul>
+
+        <h4 class="text-white font-semibold mb-4 mt-7" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;">
+          Internado
+        </h4>
+        <p style="font-size:0.82rem; color:rgba(255,255,255,0.55); line-height:1.6;">
+          Internado mixto con capacidad para 120 estudiantes de la comuna y comunas vecinas.
+        </p>
+      </div>
+
+      <!-- Columna 4: Contacto -->
+      <div>
+        <h4 class="text-white font-semibold mb-4" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;">
+          Contacto
+        </h4>
+        <address class="not-italic space-y-3" style="font-size:0.82rem; color:rgba(255,255,255,0.55);">
+          <div class="flex gap-2">
+            <span class="mt-0.5">📍</span>
+            <div>
+              Camino Particular La Providencia s/n<br>
+              Traiguén, La Araucanía<br>
+              Chile
+            </div>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span>📞</span>
+            <div>
+              <a href="tel:+56452861439" class="no-underline hover:opacity-80">+56 45 286 1439</a><br>
+              <a href="tel:+56452861716" class="no-underline hover:opacity-80">+56 45 286 1716</a>
+            </div>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span>📱</span>
+            <a href="tel:+56961931187" class="no-underline hover:opacity-80">+56 9 6193 1187</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <span>✉️</span>
+            <a href="mailto:i.contreras@laprovidencia.cl" class="no-underline hover:opacity-80">
+              i.contreras&#64;laprovidencia.cl
+            </a>
+          </div>
+        </address>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div style="border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p style="font-size:0.72rem; color:rgba(255,255,255,0.35); margin:0;">
+        © {{ currentYear }} Liceo Agrícola y Forestal Suizo La Providencia. Todos los derechos reservados.
+      </p>
+      <p style="font-size:0.72rem; color:rgba(255,255,255,0.25); margin:0;">
+        Traiguén · La Araucanía · Chile
+      </p>
+    </div>
+  </div>
+
+</footer>

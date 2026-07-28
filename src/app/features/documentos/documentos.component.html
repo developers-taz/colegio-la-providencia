@@ -1,0 +1,85 @@
+<section class="relative flex items-end" style="height:340px; padding-top:140px; background: var(--clr-green-900);">
+  <div class="overlay-dark" style="background:rgba(10,22,5,0.7);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">Información</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">Documentos</h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Documentos'}]" />
+
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="mb-8">
+      <p style="font-size:0.95rem; color:var(--clr-stone-600); max-width:600px; line-height:1.7;">
+        Reglamentos, protocolos, planes y formularios del establecimiento.
+        Todos los documentos están en formato digital para su descarga.
+      </p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      @for (cat of categorias; track cat.value) {
+        <button (click)="setFiltro(cat.value)"
+                [class]="filtro() === cat.value ? 'btn btn-primary' : 'btn btn-outline-green'"
+                style="padding:0.5rem 1.25rem; font-size:0.72rem;">
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Tabla de documentos -->
+    <div class="overflow-hidden" style="border:1px solid var(--clr-stone-200);">
+      <table class="w-full" style="border-collapse:collapse;">
+        <thead>
+          <tr style="background:var(--clr-green-800); color:white;">
+            <th class="text-left px-5 py-4" style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;">Documento</th>
+            <th class="text-left px-5 py-4 hidden sm:table-cell" style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;">Categoría</th>
+            <th class="text-left px-5 py-4 hidden md:table-cell" style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;">Fecha</th>
+            <th class="text-left px-5 py-4 hidden lg:table-cell" style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;">Tamaño</th>
+            <th class="px-5 py-4" style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (doc of docsFiltrados; track doc.id; let even = $even) {
+            <tr [style]="even ? 'background:var(--clr-stone-50)' : 'background:white'"
+                style="border-bottom:1px solid var(--clr-stone-100); transition:background 0.15s;">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <span style="font-size:1.2rem;">{{ iconoTipo(doc.tipo) }}</span>
+                  <div>
+                    <div style="font-size:0.88rem; font-weight:500; color:var(--clr-stone-800);">{{ doc.nombre }}</div>
+                    @if (doc.descripcion) {
+                      <div style="font-size:0.75rem; color:var(--clr-stone-400); margin-top:2px;">{{ doc.descripcion }}</div>
+                    }
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-4 hidden sm:table-cell">
+                <span class="tag">{{ categoriaLabel(doc.categoria) }}</span>
+              </td>
+              <td class="px-5 py-4 hidden md:table-cell" style="font-size:0.82rem; color:var(--clr-stone-500);">
+                {{ doc.fechaPublicacion }}
+              </td>
+              <td class="px-5 py-4 hidden lg:table-cell" style="font-size:0.82rem; color:var(--clr-stone-500);">
+                {{ doc.tamano ?? '–' }}
+              </td>
+              <td class="px-5 py-4 text-center">
+                <a [href]="doc.archivo" target="_blank"
+                   class="btn btn-outline-green" style="padding:0.4rem 0.9rem; font-size:0.68rem;">
+                  Descargar
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (docsFiltrados.length === 0) {
+      <div class="text-center py-16">
+        <p style="color:var(--clr-stone-500);">No hay documentos en esta categoría.</p>
+      </div>
+    }
+  </div>
+</section>

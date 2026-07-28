@@ -1,0 +1,71 @@
+<section class="relative flex items-end" style="height:380px; padding-top:140px;">
+  <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=80&fit=crop"
+       alt="Galería" class="img-cover absolute inset-0">
+  <div class="overlay-dark"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">Imágenes</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">Galería</h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Galería'}]" />
+
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Filtros -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      @for (cat of categorias; track cat.value) {
+        <button (click)="setFiltro(cat.value)"
+                [class]="filtro() === cat.value ? 'btn btn-primary' : 'btn btn-outline-green'"
+                style="padding:0.5rem 1.25rem; font-size:0.72rem;">
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Masonry-like grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+      @for (item of itemsFiltrados; track item.id; let i = $index) {
+        <div class="overflow-hidden group cursor-pointer card-lift"
+             [style]="i % 7 === 0 ? 'grid-column: span 2; grid-row: span 2;' : ''"
+             (click)="openLightbox(item)">
+          <div class="relative w-full h-full overflow-hidden"
+               [style]="i % 7 === 0 ? 'height:400px;' : 'height:200px;'">
+            <img [src]="item.imagen" [alt]="item.titulo"
+                 class="img-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4"
+                 style="background:linear-gradient(to top, rgba(10,22,5,0.8) 0%, transparent 60%);">
+              <div>
+                <p class="text-white font-medium" style="font-size:0.82rem;">{{ item.titulo }}</p>
+                @if (item.descripcion) {
+                  <p style="font-size:0.7rem; color:rgba(255,255,255,0.7);">{{ item.descripcion }}</p>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+@if (lightbox()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
+       style="background:rgba(0,0,0,0.92);"
+       (click)="closeLightbox()">
+    <button class="absolute top-5 right-5 text-white w-10 h-10 flex items-center justify-center hover:opacity-70"
+            style="font-size:1.5rem;" (click)="closeLightbox()">✕</button>
+    <div class="max-w-4xl max-h-full" (click)="$event.stopPropagation()">
+      <img [src]="lightbox()!.imagen" [alt]="lightbox()!.titulo"
+           class="max-w-full max-h-[80vh] object-contain">
+      <div class="text-center mt-4">
+        <p class="text-white font-serif" style="font-size:1.1rem;">{{ lightbox()!.titulo }}</p>
+        @if (lightbox()!.descripcion) {
+          <p style="font-size:0.85rem; color:rgba(255,255,255,0.6); margin-top:4px;">{{ lightbox()!.descripcion }}</p>
+        }
+      </div>
+    </div>
+  </div>
+}

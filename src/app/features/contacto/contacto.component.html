@@ -1,0 +1,168 @@
+<section class="relative flex items-end" style="height:340px; padding-top:140px; background:var(--clr-green-900);">
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">Estamos aquí para ayudarte</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">Contacto</h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Contacto'}]" />
+
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+      <!-- Formulario (3/5) -->
+      <div class="lg:col-span-3">
+        <p class="eyebrow mb-3">Escríbenos</p>
+        <span class="gold-rule"></span>
+        <h2 class="heading-section mb-6" style="font-size:clamp(1.5rem,3vw,2rem);">
+          ¿Cómo podemos ayudarte?
+        </h2>
+
+        @if (enviado()) {
+          <div class="p-5 mb-6" style="background:var(--clr-green-50); border:1px solid var(--clr-green-200); border-left:4px solid var(--clr-green-600);">
+            <p class="font-semibold" style="color:var(--clr-green-800);">✓ Mensaje enviado exitosamente</p>
+            <p style="font-size:0.88rem; color:var(--clr-stone-600); margin-top:4px;">
+              Nos pondremos en contacto contigo a la brevedad. Gracias por escribirnos.
+            </p>
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit()" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label style="display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--clr-stone-500); margin-bottom:6px;">
+                Nombre completo *
+              </label>
+              <input [(ngModel)]="form.nombre" name="nombre" required
+                     type="text" placeholder="Tu nombre"
+                     style="width:100%; padding:0.75rem 1rem; border:1px solid var(--clr-stone-200); font-size:0.9rem; outline:none; font-family:var(--font-sans); transition:border-color 0.2s;"
+                     onfocus="this.style.borderColor='var(--clr-green-600)';"
+                     onblur="this.style.borderColor='var(--clr-stone-200)';">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--clr-stone-500); margin-bottom:6px;">
+                Correo electrónico *
+              </label>
+              <input [(ngModel)]="form.email" name="email" required
+                     type="email" placeholder="tu@correo.cl"
+                     style="width:100%; padding:0.75rem 1rem; border:1px solid var(--clr-stone-200); font-size:0.9rem; outline:none; font-family:var(--font-sans); transition:border-color 0.2s;"
+                     onfocus="this.style.borderColor='var(--clr-green-600)';"
+                     onblur="this.style.borderColor='var(--clr-stone-200)';">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label style="display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--clr-stone-500); margin-bottom:6px;">
+                Teléfono / Celular
+              </label>
+              <input [(ngModel)]="form.telefono" name="telefono"
+                     type="tel" placeholder="+56 9 xxxx xxxx"
+                     style="width:100%; padding:0.75rem 1rem; border:1px solid var(--clr-stone-200); font-size:0.9rem; outline:none; font-family:var(--font-sans); transition:border-color 0.2s;"
+                     onfocus="this.style.borderColor='var(--clr-green-600)';"
+                     onblur="this.style.borderColor='var(--clr-stone-200)';">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--clr-stone-500); margin-bottom:6px;">
+                Asunto *
+              </label>
+              <select [(ngModel)]="form.asunto" name="asunto"
+                      style="width:100%; padding:0.75rem 1rem; border:1px solid var(--clr-stone-200); font-size:0.9rem; outline:none; font-family:var(--font-sans); background:white; cursor:pointer;">
+                <option value="matricula">Matrícula 2025</option>
+                <option value="especialidades">Información de especialidades</option>
+                <option value="internado">Internado</option>
+                <option value="documentos">Documentos</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--clr-stone-500); margin-bottom:6px;">
+              Mensaje *
+            </label>
+            <textarea [(ngModel)]="form.mensaje" name="mensaje" required
+                      rows="5" placeholder="Escribe tu consulta aquí..."
+                      style="width:100%; padding:0.75rem 1rem; border:1px solid var(--clr-stone-200); font-size:0.9rem; outline:none; font-family:var(--font-sans); resize:vertical; transition:border-color 0.2s;"
+                      onfocus="this.style.borderColor='var(--clr-green-600)';"
+                      onblur="this.style.borderColor='var(--clr-stone-200)';"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Enviar mensaje →
+          </button>
+        </form>
+      </div>
+
+      <!-- Info de contacto (2/5) -->
+      <aside class="lg:col-span-2">
+        <p class="eyebrow mb-3">Información de contacto</p>
+        <span class="gold-rule"></span>
+
+        <div class="space-y-6 mt-4">
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded flex items-center justify-center flex-shrink-0 text-lg"
+                 style="background:var(--clr-green-50);">📍</div>
+            <div>
+              <div class="font-semibold mb-1" style="font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--clr-stone-500);">Dirección</div>
+              <p style="font-size:0.9rem; line-height:1.65; color:var(--clr-stone-700);">
+                Camino Particular La Providencia s/n<br>
+                Traiguén, La Araucanía<br>
+                Chile
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded flex items-center justify-center flex-shrink-0 text-lg"
+                 style="background:var(--clr-green-50);">📞</div>
+            <div>
+              <div class="font-semibold mb-1" style="font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--clr-stone-500);">Teléfonos</div>
+              <p style="font-size:0.9rem; line-height:1.85; color:var(--clr-stone-700);">
+                <a href="tel:+56452861439" style="color:inherit;">+56 45 286 1439</a><br>
+                <a href="tel:+56452861716" style="color:inherit;">+56 45 286 1716</a><br>
+                <a href="tel:+56961931187" style="color:inherit;">+56 9 6193 1187</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded flex items-center justify-center flex-shrink-0 text-lg"
+                 style="background:var(--clr-green-50);">✉️</div>
+            <div>
+              <div class="font-semibold mb-1" style="font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--clr-stone-500);">Email</div>
+              <a href="mailto:i.contreras@laprovidencia.cl"
+                 style="font-size:0.9rem; color:var(--clr-green-700);">
+                i.contreras&#64;laprovidencia.cl
+              </a>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded flex items-center justify-center flex-shrink-0 text-lg"
+                 style="background:var(--clr-green-50);">🕐</div>
+            <div>
+              <div class="font-semibold mb-1" style="font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--clr-stone-500);">Horario de atención</div>
+              <p style="font-size:0.9rem; line-height:1.65; color:var(--clr-stone-700);">
+                Lunes a viernes: 8:00 – 17:00 hrs<br>
+                Secretaría: 8:30 – 16:30 hrs
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa placeholder -->
+        <div class="mt-8 overflow-hidden" style="border:1px solid var(--clr-stone-200);">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12487.9!2d-72.668!3d-38.254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9614d5f0e07c57cd%3A0x1234567890abcdef!2sTraigu%C3%A9n%2C%20Chile!5e0!3m2!1ses!2scl!4v1700000000000!5m2!1ses!2scl"
+            width="100%" height="200" style="border:0; display:block;"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>

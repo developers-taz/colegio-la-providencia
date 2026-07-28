@@ -1,0 +1,108 @@
+@if (especialidad) {
+  <!-- Hero -->
+  <section class="relative flex items-end" style="height:480px; padding-top:140px;">
+    <img [src]="especialidad.imagenHero" [alt]="especialidad.nombre"
+         class="img-cover absolute inset-0" style="object-position:center 40%;">
+    <div class="overlay-dark"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+      <div class="text-3xl mb-3">{{ especialidad.icono }}</div>
+      <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">Especialidad Técnica</p>
+      <h1 class="heading-display text-white" style="font-size:clamp(1.8rem,4vw,3rem);">
+        {{ especialidad.nombre }}
+      </h1>
+    </div>
+  </section>
+
+  <app-breadcrumb [items]="[{label:'Especialidades', path:'/especialidades'}, {label:especialidad.nombreCorto}]" />
+
+  <section class="section">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <!-- Contenido principal -->
+        <div class="lg:col-span-2">
+          <p class="eyebrow mb-3">Descripción</p>
+          <span class="gold-rule"></span>
+          <h2 class="heading-section mb-6" style="font-size:clamp(1.4rem,2.5vw,1.9rem);">
+            {{ especialidad.nombreCorto }}
+          </h2>
+          <div style="font-size:0.95rem; line-height:1.85; color:var(--clr-stone-600);">
+            @for (parrafo of especialidad.descripcionLarga.split('\n\n'); track $index) {
+              <p class="mb-4">{{ parrafo }}</p>
+            }
+          </div>
+
+          <!-- Módulos -->
+          <div class="mt-10">
+            <h3 class="font-serif font-semibold mb-6" style="font-size:1.3rem;">Plan de Estudios</h3>
+            <div class="space-y-2">
+              @for (m of especialidad.modulos; track m.nombre; let i = $index) {
+                <div class="flex items-center justify-between p-4"
+                     style="background:var(--clr-stone-50); border-left:3px solid var(--clr-gold-500);">
+                  <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                          style="background:var(--clr-green-800);">{{ i + 1 }}</span>
+                    <span style="font-size:0.9rem; font-weight:500;">{{ m.nombre }}</span>
+                  </div>
+                  <span style="font-size:0.8rem; color:var(--clr-stone-500); white-space:nowrap;">{{ m.horas }} h</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+          <!-- Info card -->
+          <div class="p-6" style="border:1px solid var(--clr-stone-200);">
+            <h4 class="font-semibold mb-4" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--clr-stone-500);">
+              Información
+            </h4>
+            <div class="space-y-3">
+              <div>
+                <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-stone-400);">Título que otorga</div>
+                <div class="font-medium mt-1" style="font-size:0.88rem;">{{ especialidad.titulo }}</div>
+              </div>
+              <div style="height:1px; background:var(--clr-stone-100);"></div>
+              <div>
+                <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-stone-400);">Duración</div>
+                <div class="font-medium mt-1" style="font-size:0.88rem;">{{ especialidad.duracion }}</div>
+              </div>
+              <div style="height:1px; background:var(--clr-stone-100);"></div>
+              <div>
+                <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--clr-stone-400);">Modalidad</div>
+                <div class="font-medium mt-1" style="font-size:0.88rem;">Presencial con alternancia laboral</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Salidas laborales -->
+          <div class="p-6" style="background:var(--clr-green-50); border:1px solid var(--clr-green-200);">
+            <h4 class="font-semibold mb-4" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--clr-green-700);">
+              Salidas Laborales
+            </h4>
+            <ul class="space-y-2 list-none p-0 m-0">
+              @for (s of especialidad.salidas; track s) {
+                <li class="flex gap-2 items-start">
+                  <span style="color:var(--clr-gold-600); margin-top:2px; flex-shrink:0;">✓</span>
+                  <span style="font-size:0.85rem; color:var(--clr-stone-700);">{{ s }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <a routerLink="/contacto" class="btn btn-primary w-full justify-center">
+            Postula a esta especialidad
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="flex items-center justify-center" style="height:60vh;">
+    <div class="text-center">
+      <p style="font-size:3rem;">🌿</p>
+      <h2 class="font-serif" style="font-size:1.5rem; margin:1rem 0;">Especialidad no encontrada</h2>
+      <a routerLink="/especialidades" class="btn btn-primary">Ver todas las especialidades</a>
+    </div>
+  </div>
+}

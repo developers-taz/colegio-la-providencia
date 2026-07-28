@@ -1,0 +1,81 @@
+<section class="relative flex items-end" style="height:420px; padding-top:140px;">
+  <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80&fit=crop"
+       alt="Vida Estudiantil" class="img-cover absolute inset-0" style="object-position:center 40%;">
+  <div class="overlay-dark"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">La Providencia</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">Vida Estudiantil</h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Vida Estudiantil'}]" />
+
+<!-- Intro -->
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mx-auto text-center mb-16">
+      <p class="eyebrow mb-3">Comunidad</p>
+      <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+      <h2 class="heading-section mb-5" style="font-size:clamp(1.7rem,3vw,2.3rem);">
+        Más que un liceo, una comunidad
+      </h2>
+      <p style="font-size:1rem; line-height:1.8; color:var(--clr-stone-600);">
+        La formación en La Providencia va mucho más allá del aula. Nuestros estudiantes
+        participan activamente en talleres, deportes y expresiones artísticas que desarrollan
+        sus habilidades blandas, sentido de pertenencia e identidad.
+      </p>
+    </div>
+
+    <!-- Grid de actividades -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (a of actividades; track a.nombre) {
+        <div class="overflow-hidden card-lift group">
+          <div class="overflow-hidden" style="height:200px;">
+            <img [src]="a.imagen" [alt]="a.nombre"
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          </div>
+          <div class="p-6" style="border-bottom: 3px solid var(--clr-gold-500);">
+            <div style="font-size:1.6rem; margin-bottom:0.75rem;">{{ a.icono }}</div>
+            <h3 class="font-serif font-semibold mb-2" style="font-size:1.05rem;">{{ a.nombre }}</h3>
+            <p style="font-size:0.86rem; line-height:1.65; color:var(--clr-stone-600);">{{ a.descripcion }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Internado -->
+<section class="section" style="background:var(--clr-stone-50);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="eyebrow mb-3">Internado</p>
+        <span class="gold-rule"></span>
+        <h2 class="heading-section mb-5" style="font-size:clamp(1.6rem,3vw,2.2rem);">
+          Hogar para estudiantes de toda La Araucanía
+        </h2>
+        <p style="font-size:0.95rem; line-height:1.85; color:var(--clr-stone-600); margin-bottom:1.5rem;">
+          Nuestro internado mixto recibe estudiantes de Traiguén, Lumaco, Los Sauces, Purén,
+          Angol y otras comunas de la provincia de Malleco y La Araucanía.
+        </p>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          @for (item of [
+            {num:'120', txt:'Camas disponibles'},
+            {num:'3', txt:'Comidas diarias'},
+            {num:'7/7', txt:'Días de cobertura'},
+            {num:'24h', txt:'Supervisión'}
+          ]; track item.txt) {
+            <div class="p-4 bg-white" style="border-top:2px solid var(--clr-gold-500);">
+              <div class="font-serif font-bold" style="font-size:1.6rem; color:var(--clr-green-800);">{{ item.num }}</div>
+              <div style="font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--clr-stone-500); margin-top:2px;">{{ item.txt }}</div>
+            </div>
+          }
+        </div>
+        <a routerLink="/contacto" class="btn btn-primary">Consultar disponibilidad</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=900&q=80&fit=crop"
+           alt="Internado" class="w-full" style="height:440px; object-fit:cover;">
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+<section class="relative flex items-end" style="height: 380px; padding-top: 140px;">
+  <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=1600&q=80&fit=crop"
+       alt="Especialidades" class="img-cover absolute inset-0" style="object-position: center 50%;">
+  <div class="overlay-dark"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">Formación Técnica</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">Especialidades</h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Especialidades'}]" />
+
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="eyebrow mb-3">Técnico Profesional</p>
+      <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+      <h2 class="heading-section" style="font-size:clamp(1.7rem,3vw,2.4rem);">
+        Dos caminos, un mismo compromiso
+      </h2>
+      <p class="mx-auto mt-4" style="max-width:600px; font-size:1rem; color:var(--clr-stone-600); line-height:1.75;">
+        Ofrecemos titulación técnica de nivel medio con salida laboral inmediata
+        y posibilidad de continuidad de estudios en educación superior.
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      @for (esp of especialidades; track esp.id; let even = $even) {
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden shadow-lg"
+             [style]="even ? '' : ''">
+          <!-- Imagen -->
+          <div class="relative overflow-hidden" style="height:480px;"
+               [class]="even ? 'lg:order-last' : ''">
+            <img [src]="esp.imagen" [alt]="esp.nombre" class="img-cover">
+            <div class="absolute inset-0 flex items-end p-8"
+                 style="background:linear-gradient(to top, rgba(10,22,5,0.8) 0%, transparent 60%);">
+              <div class="text-4xl">{{ esp.icono }}</div>
+            </div>
+          </div>
+          <!-- Contenido -->
+          <div class="p-12 flex flex-col justify-center" style="background:var(--clr-stone-50);">
+            <p class="eyebrow mb-3">Especialidad Técnica</p>
+            <span class="gold-rule"></span>
+            <h3 class="heading-section mb-4" style="font-size:clamp(1.4rem,2.5vw,1.9rem);">
+              {{ esp.nombre }}
+            </h3>
+            <p style="font-size:0.93rem; line-height:1.8; color:var(--clr-stone-600); margin-bottom:1.5rem;">
+              {{ esp.descripcion }}
+            </p>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="p-4" style="background:white; border-top:2px solid var(--clr-gold-500);">
+                <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--clr-stone-400);">Duración</div>
+                <div class="font-semibold mt-1" style="font-size:0.9rem;">{{ esp.duracion }}</div>
+              </div>
+              <div class="p-4" style="background:white; border-top:2px solid var(--clr-green-600);">
+                <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--clr-stone-400);">Salidas laborales</div>
+                <div class="font-semibold mt-1" style="font-size:0.9rem;">{{ esp.salidas.length }} opciones</div>
+              </div>
+            </div>
+            <a [routerLink]="'/especialidades/' + esp.slug" class="btn btn-primary" style="align-self:flex-start;">
+              Ver plan de estudios →
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="background:var(--clr-green-800);">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h3 class="text-white font-serif" style="font-size:1.3rem; margin-bottom:1rem;">
+      ¿Tienes dudas sobre qué especialidad elegir?
+    </h3>
+    <p style="color:rgba(255,255,255,0.65); font-size:0.9rem; margin-bottom:1.5rem;">
+      Contáctanos y te orientamos según tus intereses y proyecciones.
+    </p>
+    <a routerLink="/contacto" class="btn btn-gold">Habla con un orientador</a>
+  </div>
+</section>

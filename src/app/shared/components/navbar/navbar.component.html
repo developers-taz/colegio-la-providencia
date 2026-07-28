@@ -1,0 +1,154 @@
+<header
+  [class]="scrolled()
+    ? 'fixed top-0 inset-x-0 z-50 transition-all duration-400 bg-white shadow-lg'
+    : 'fixed top-0 inset-x-0 z-50 transition-all duration-400'">
+
+  <!-- Gradiente de legibilidad (solo cuando es transparente) -->
+  @if (!scrolled()) {
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: linear-gradient(to bottom, rgba(5,15,3,0.75) 0%, rgba(5,15,3,0.4) 65%, transparent 100%); z-index:0;">
+    </div>
+  }
+
+  <!-- Top bar institucional -->
+  @if (!scrolled()) {
+    <div class="relative border-b text-white/70" style="border-color:rgba(255,255,255,0.12); z-index:1;">
+      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center py-1.5">
+        <span style="font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.6);">
+          Traiguén · La Araucanía · Chile · Desde 1958
+        </span>
+        <div class="hidden sm:flex items-center gap-5" style="font-size:0.65rem; color:rgba(255,255,255,0.6);">
+          <a href="tel:+56452861439" class="hover:text-white transition-colors no-underline whitespace-nowrap">
+            +56 45 286 1439
+          </a>
+          <a href="mailto:i.contreras@laprovidencia.cl" class="hover:text-white transition-colors no-underline hidden md:inline">
+            i.contreras&#64;laprovidencia.cl
+          </a>
+          <a href="https://facebook.com/LiceoProvidenciaTraiguen" target="_blank"
+             class="hover:text-white transition-colors no-underline font-semibold">FB</a>
+          <a href="https://instagram.com/laprovitraiguen" target="_blank"
+             class="hover:text-white transition-colors no-underline font-semibold">IG</a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Main nav -->
+  <nav class="relative max-w-7xl mx-auto px-6 flex items-center justify-between" style="height:68px; z-index:1;">
+
+    <!-- Logo -->
+    <a routerLink="/" (click)="closeMobile()" class="flex items-center gap-3 no-underline flex-shrink-0">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+           style="background: var(--clr-green-800);">
+        <span style="color:#c9a84c; font-size:1rem; line-height:1;">🌿</span>
+      </div>
+      <div [style.color]="scrolled() ? '#1c1917' : '#ffffff'">
+        <div class="font-serif font-semibold whitespace-nowrap" style="font-size:0.92rem; letter-spacing:-0.01em; line-height:1.2;">
+          La Providencia
+        </div>
+        <div class="hidden sm:block whitespace-nowrap"
+             style="font-size:0.55rem; letter-spacing:0.14em; text-transform:uppercase; opacity:0.6; line-height:1;">
+          Liceo Agrícola y Forestal Suizo
+        </div>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden xl:flex items-center gap-6 list-none m-0 p-0">
+      @for (item of navItems; track item.path) {
+        <li class="relative group">
+          @if (item.children) {
+            <button
+              class="nav-link cursor-pointer bg-transparent border-0 p-0 whitespace-nowrap"
+              [style.color]="scrolled() ? '#44403c' : '#ffffff'"
+              style="font-size:0.72rem;"
+              (click)="toggleDropdown(item.label)">
+              {{ item.label }}
+              <span style="font-size:0.55rem; margin-left:2px; opacity:0.7;">▾</span>
+            </button>
+            <div class="absolute top-full left-0 mt-3 py-2 w-52 bg-white shadow-2xl opacity-0 invisible
+                        group-hover:opacity-100 group-hover:visible transition-all duration-200"
+                 style="border-top: 2px solid var(--clr-gold-500);">
+              @for (child of item.children; track child.path) {
+                <a [routerLink]="child.path"
+                   class="block px-5 py-2.5 no-underline transition-colors whitespace-nowrap"
+                   style="font-size:0.76rem; color:#44403c; letter-spacing:0.02em;"
+                   (click)="closeMobile()">
+                  {{ child.label }}
+                </a>
+              }
+            </div>
+          } @else {
+            <a [routerLink]="item.path"
+               routerLinkActive="active"
+               [routerLinkActiveOptions]="{exact: item.path === '/'}"
+               class="nav-link whitespace-nowrap"
+               [style.color]="scrolled() ? '#44403c' : '#ffffff'"
+               style="font-size:0.72rem;"
+               (click)="closeMobile()">
+              {{ item.label }}
+            </a>
+          }
+        </li>
+      }
+    </ul>
+
+    <!-- Burger -->
+    <div class="flex items-center flex-shrink-0">
+      <button class="xl:hidden p-2"
+              [style.color]="scrolled() ? '#292524' : '#ffffff'"
+              (click)="toggleMobile()"
+              aria-label="Menú">
+        @if (mobileOpen()) {
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4l14 14M18 4L4 18"/>
+          </svg>
+        } @else {
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        }
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  @if (mobileOpen()) {
+    <div class="xl:hidden relative bg-white border-t border-gray-100 shadow-xl" style="z-index:1;">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+        @for (item of navItems; track item.path) {
+          @if (item.children) {
+            <div>
+              <button class="w-full text-left py-3 text-gray-800 font-medium flex justify-between items-center border-b border-gray-100"
+                      (click)="toggleDropdown(item.label)"
+                      style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; background:none; border-left:none; border-right:none; border-top:none; padding-left:0;">
+                {{ item.label }}
+                <span style="font-size:0.65rem;">{{ activeDropdown() === item.label ? '▴' : '▾' }}</span>
+              </button>
+              @if (activeDropdown() === item.label) {
+                <div class="pl-4 py-1 flex flex-col gap-1">
+                  @for (child of item.children; track child.path) {
+                    <a [routerLink]="child.path"
+                       class="py-2 no-underline hover:text-green-800 transition-colors"
+                       style="font-size:0.82rem; color:#57534e;"
+                       (click)="closeMobile()">
+                      {{ child.label }}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <a [routerLink]="item.path"
+               class="py-3 text-gray-700 font-medium border-b border-gray-100 no-underline hover:text-green-800 transition-colors"
+               style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase;"
+               (click)="closeMobile()">
+              {{ item.label }}
+            </a>
+          }
+        }
+      </div>
+    </div>
+  }
+
+</header>

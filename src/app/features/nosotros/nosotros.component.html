@@ -1,0 +1,113 @@
+<!-- Hero interno -->
+<section class="relative flex items-end" style="height: 420px; padding-top: 140px;">
+  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=80&fit=crop"
+       alt="Nosotros" class="img-cover absolute inset-0" style="object-position: center 40%;">
+  <div class="overlay-dark"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-14 w-full">
+    <p class="eyebrow mb-2" style="color:var(--clr-gold-400);">El Liceo</p>
+    <h1 class="heading-display text-white" style="font-size:clamp(2rem,4vw,3rem);">
+      Quiénes Somos
+    </h1>
+  </div>
+</section>
+
+<app-breadcrumb [items]="[{label:'Nosotros'}]" />
+
+<!-- Misión y Visión -->
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div>
+        <p class="eyebrow mb-3">Identidad institucional</p>
+        <span class="gold-rule"></span>
+        <h2 class="heading-section mb-6" style="font-size:clamp(1.6rem,3vw,2.2rem);">
+          Misión y Visión
+        </h2>
+        <div class="mb-8 p-6" style="border-left: 3px solid var(--clr-gold-500); background:var(--clr-stone-50);">
+          <h3 class="font-semibold mb-2" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--clr-green-700);">Misión</h3>
+          <p style="font-family:var(--font-serif); font-size:1.05rem; line-height:1.8; color:var(--clr-stone-800); font-style:italic;">
+            "Formar técnicos agropecuarios y forestales con sólidos conocimientos prácticos,
+            valores de trabajo, respeto al medio ambiente y compromiso con el desarrollo
+            sustentable de La Araucanía y el sur de Chile."
+          </p>
+        </div>
+        <div class="p-6" style="border-left: 3px solid var(--clr-green-600); background:var(--clr-green-50);">
+          <h3 class="font-semibold mb-2" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--clr-green-700);">Visión</h3>
+          <p style="font-family:var(--font-serif); font-size:1.05rem; line-height:1.8; color:var(--clr-stone-800); font-style:italic;">
+            "Ser el liceo técnico de referencia del sur de Chile en formación silvoagropecuaria,
+            reconocido por la calidad de sus egresados, su vinculación con el sector productivo
+            y su compromiso con la identidad rural y la sustentabilidad."
+          </p>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=900&q=80&fit=crop"
+             alt="Campo del liceo"
+             class="w-full" style="height:460px; object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Historia -->
+<section class="section" style="background:var(--clr-stone-50);" id="historia">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="eyebrow mb-3">Reseña Histórica</p>
+      <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+      <h2 class="heading-section" style="font-size:clamp(1.6rem,3vw,2.2rem);">
+        66 años formando a Chile rural
+      </h2>
+    </div>
+    <div class="relative max-w-3xl mx-auto">
+      <!-- Línea vertical -->
+      <div class="absolute left-4 top-0 bottom-0 w-px" style="background:var(--clr-green-200);"></div>
+      <div class="space-y-8">
+        @for (h of hitos; track h.anio) {
+          <div class="pl-14 relative">
+            <div class="absolute left-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
+                 style="background:var(--clr-green-800); top:2px;">
+              ✦
+            </div>
+            <div class="font-serif font-semibold mb-1" style="font-size:1.2rem; color:var(--clr-green-800);">
+              {{ h.anio }}
+            </div>
+            <p style="font-size:0.92rem; color:var(--clr-stone-600); line-height:1.65;">{{ h.hecho }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Equipo directivo -->
+<section class="section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="eyebrow mb-3">Equipo Directivo</p>
+      <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+      <h2 class="heading-section" style="font-size:clamp(1.6rem,3vw,2.2rem);">Quiénes nos conducen</h2>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      @for (p of equipo; track p.nombre) {
+        <div class="text-center card-lift">
+          <img [src]="p.imagen" [alt]="p.nombre"
+               class="mx-auto rounded-full object-cover mb-4"
+               style="width:120px; height:120px; border:3px solid var(--clr-green-200);">
+          <h3 class="font-serif font-semibold" style="font-size:0.95rem;">{{ p.nombre }}</h3>
+          <p style="font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--clr-gold-600); margin-top:4px;">{{ p.cargo }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm" style="background:var(--clr-green-800);">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-white font-serif" style="font-size:1.2rem; margin:0;">
+      ¿Quieres que tu hijo forme parte de La Providencia?
+    </p>
+    <a routerLink="/contacto" class="btn btn-gold flex-shrink-0">Contáctanos hoy</a>
+  </div>
+</section>
