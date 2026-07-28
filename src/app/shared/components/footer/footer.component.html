@@ -66,24 +66,17 @@
           Especialidades
         </h4>
         <ul class="space-y-2 list-none p-0 m-0">
-          <li>
-            <a routerLink="/especialidades/tecnico-agropecuario"
-               class="no-underline transition-colors"
-               style="font-size:0.82rem; color:rgba(255,255,255,0.55);"
-               onmouseenter="this.style.color='#c9a84c';"
-               onmouseleave="this.style.color='rgba(255,255,255,0.55)';">
-              Técnico Agropecuario
-            </a>
-          </li>
-          <li>
-            <a routerLink="/especialidades/tecnico-forestal"
-               class="no-underline transition-colors"
-               style="font-size:0.82rem; color:rgba(255,255,255,0.55);"
-               onmouseenter="this.style.color='#c9a84c';"
-               onmouseleave="this.style.color='rgba(255,255,255,0.55)';">
-              Técnico Forestal
-            </a>
-          </li>
+          @for (esp of especialidades; track esp.id) {
+            <li>
+              <a [routerLink]="'/especialidades/' + esp.slug"
+                 class="no-underline transition-colors"
+                 style="font-size:0.82rem; color:rgba(255,255,255,0.55);"
+                 onmouseenter="this.style.color='#c9a84c';"
+                 onmouseleave="this.style.color='rgba(255,255,255,0.55)';">
+                {{ esp.nombreCorto }}
+              </a>
+            </li>
+          }
         </ul>
 
         <h4 class="text-white font-semibold mb-4 mt-7" style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;">

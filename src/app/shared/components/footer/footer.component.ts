@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ESPECIALIDADES_MOCK } from '../../../data/mock/especialidades.mock';
 
 @Component({
   selector: 'app-footer',
@@ -9,6 +10,8 @@ import { RouterLink } from '@angular/router';
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
+
+  especialidades = ESPECIALIDADES_MOCK;
 
   links = [
     { label: 'Inicio', path: '/' },

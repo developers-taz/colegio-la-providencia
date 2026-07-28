@@ -1,5 +1,6 @@
 import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ESPECIALIDADES_MOCK } from '../../../data/mock/especialidades.mock';
 
 interface NavItem {
   label: string;
@@ -32,10 +33,10 @@ export class NavbarComponent {
     {
       label: 'Especialidades',
       path: '/especialidades',
-      children: [
-        { label: 'Técnico Agropecuario', path: '/especialidades/tecnico-agropecuario' },
-        { label: 'Técnico Forestal', path: '/especialidades/tecnico-forestal' },
-      ],
+      children: ESPECIALIDADES_MOCK.map(esp => ({
+        label: esp.nombreCorto,
+        path: '/especialidades/' + esp.slug,
+      })),
     },
     { label: 'Vida Estudiantil', path: '/vida-estudiantil' },
     { label: 'Noticias', path: '/noticias' },
